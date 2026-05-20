@@ -1,0 +1,13 @@
+# Python sanal ortamý ve önbellek dosyalarý
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Streamlit ve Ollama geçici/log dosyalarý
+.streamlit/config.toml
+*.log
+
+# Ýþletim sistemi dosyalarý
+.DS_Store
+Thumbs.db
