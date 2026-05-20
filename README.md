@@ -43,26 +43,25 @@ Bu proje, **Bilim Erzurum CodeNight AI ve Surdurulebilir Kalkinma Hackathonu** k
 2. **Gerekli Kutuphaneleri Yukleyin:**
 Sistem bilesenlerinin ve framework'lerin calismasi icin bagonli kutuphaneleri kurun:
 
-```bash
-pip install -r requirements.txt
-
+   ```bash
+   pip install -r requirements.txt
 3. ***Yapay Zeka Motorunu Hazirlayin (Ollama ve Model):**
 Sistemin kapali devre ve KVKK uyumlu calisabilmesi icin yerel LLM motorunun arka planda ayaga kaldirilmasi ve ilgili modelin indirilmis olmasi gerekir.
 
 Ari bir terminal ekrani acarak yerel LLM servisini baslatin:
 
-```bash
-ollama serve
-Mevcut terminalinizden projede kullanilan yapay zeka modelini cekin:
+   ```bash
+   ollama serve
 
-```bash
-ollama run gemma2:2b
+Mevcut terminalinizden projede kullanilan yapay zeka modelini cekin:
+   ```bash
+   ollama run gemma2:2b
 
 4. **Streamlit Kullanici Arayuzunu Baslatin:**
 Tum altyapi hazirlandiktan sonra web arayuzunu acmak icin ana dizinde su komutu calistirin:
 
-```bash
-python -m streamlit run app.py
+   ```bash
+   python -m streamlit run app.py
 Uygulama otomatik olarak tarayicinizda http://localhost:8501 adresinde acilacaktir.
 
 Test ve Demo Senaryolari
