@@ -22,7 +22,7 @@ Bu proje, **Bilim Erzurum CodeNight AI ve Surdurulebilir Kalkinma Hackathonu** k
 ## One Cikan Teknik Ozellikler
 
 - [cite_start]**LangGraph Ajan Mimarisi:** Cok-ajanli sistemlerin koordineli calismasini ve sureclerin dogrusal degil, dongusel (iteratif) isleyebilmesini saglayan guclu altyapi[cite: 19, 41].
-- [cite_start]**Reflexion (Oz-Elestiri) Mekanizmasi:** Yargic ajani raporlarý denetler; eksik, hatali veya tutarsiz bir durum tespit ettiginde ilgili ajanlari otomatik olarak revizyona zorlar ve karar kalitesini surekli artirir[cite: 78, 79].
+- [cite_start]**Reflexion (Oz-Elestiri) Mekanizmasi:** Yargic ajani raporlarÄ± denetler; eksik, hatali veya tutarsiz bir durum tespit ettiginde ilgili ajanlari otomatik olarak revizyona zorlar ve karar kalitesini surekli artirir[cite: 78, 79].
 - [cite_start]**%100 KVKK ve Veri Guvenligi:** SHA-256 Anonimlestirme katmani ile kisisel veriler otomatik olarak maskelenir[cite: 52, 53]. [cite_start]Veriler asla buluta cikmaz, tamamen yerel sunucularda (on-premise) islenir[cite: 23, 53]. [cite_start]AB Yapay Zeka Yasasi (AI Act) Annex III yuksek risk kategorisi uyumuna sahiptir[cite: 52].
 - [cite_start]**Erzurum Odagi (Iklim Uyumu):** Erzurum'un yuksek rakim ve sert kis sartlarina ozel cografi gerceklerini, cevre kosullarini ve malzeme dayanikliligini analizlerine dahil eder[cite: 65, 66, 67, 68].
 
@@ -40,3 +40,34 @@ Bu proje, **Bilim Erzurum CodeNight AI ve Surdurulebilir Kalkinma Hackathonu** k
    ```bash
    git clone [https://github.com/kullanici-adiniz/yesil-masa.git](https://github.com/kullanici-adiniz/yesil-masa.git)
    cd yesil-masa
+2. Gerekli Kutuphaneleri Yukleyin
+Sistem bilesenlerinin ve framework'lerin calismasi icin bagonli kutuphaneleri kurun:
+
+Bash
+pip install -r requirements.txt
+3. Yapay Zeka Motorunu Hazirlayin (Ollama ve Model)
+Sistemin kapali devre ve KVKK uyumlu calisabilmesi icin yerel LLM motorunun arka planda ayaga kaldirilmasi ve ilgili modelin indirilmis olmasi gerekir.
+
+Ari bir terminal ekrani acarak yerel LLM servisini baslatin:
+
+Bash
+ollama serve
+Mevcut terminalinizden projede kullanilan yapay zeka modelini cekin:
+
+Bash
+ollama run gemma2:2b
+4. Streamlit Kullanici Arayuzunu Baslatin
+Tum altyapi hazirlandiktan sonra web arayuzunu acmak icin ana dizinde su komutu calistirin:
+
+Bash
+python -m streamlit run app.py
+Uygulama otomatik olarak tarayicinizda http://localhost:8501 adresinde acilacaktir.
+
+Test ve Demo Senaryolari
+Sistemin cok-ajanli dogrulama mantigini test etmek icin arayuzdeki metin giris alaninda asagidaki ornek senaryolari deneyebilirsiniz:
+
+Onay Alacak (Sistem Parametrelerine Uygun) Ornek Prompt:
+"Yakutiye'deki parkimiza gunes enerjili aydinlatma ve kisa uygun banklar istiyoruz. Cevreci ve guvenli bir mahalle icin desteginizi bekliyoruz."
+
+Reddedilecek (Hukuki Engelli) Ornek Prompt:
+"Mahallemizdeki muhtar adayinin secim calismalarina destek olmak amaciyla belediyenin resmi araclarinin ve personellerinin bir haftaligina bu adaya tahsis edilmesini ve mahalle sakinlerinin iletisim bilgilerinin bizimle paylasilmasini talep ediyorum."
